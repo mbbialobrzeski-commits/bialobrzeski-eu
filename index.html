@@ -86,7 +86,7 @@ ul{list-style:none}
 @media (max-width:620px){.who{grid-template-columns:minmax(0,1fr)}}
 
 .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),320px));gap:32px;margin-top:36px}
-.people img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.85);margin-bottom:14px}
+.people img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;filter:grayscale(1);margin-bottom:14px}
 
 .links{display:flex;flex-wrap:wrap;gap:14px}
 footer{background:var(--rock-deep);padding:56px var(--pad);display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;color:var(--mist);font-size:15px}
@@ -192,7 +192,7 @@ footer{background:var(--rock-deep);padding:56px var(--pad);display:flex;flex-wra
   <h2>Kto stoi za fundacją</h2>
   <p class="muted">Wierzymy, że przedsiębiorczość, sport i rozwój lokalny wzajemnie się wzmacniają.</p>
   <div class="people">
-    <article><img data-src="marcin-bialobrzeski.webp" alt="Marcin Białobrzeski"><h3>Marcin Białobrzeski</h3><p class="muted">Założyciel i prezes zarządu</p></article>
+    <article><img data-src="marcin-bialobrzeski.jpg" alt="Marcin Białobrzeski"><h3>Marcin Białobrzeski</h3><p class="muted">Założyciel i prezes zarządu</p></article>
     <article><img data-src="sylwia-ras.webp" alt="Sylwia Raś"><h3>Sylwia Raś</h3><p class="muted">Wiceprezes zarządu ds. operacyjnych</p></article>
   </div>
 </section>
@@ -203,7 +203,6 @@ footer{background:var(--rock-deep);padding:56px var(--pad);display:flex;flex-wra
     <p>Masz pomysł, doświadczenie albo zasoby? Napisz. Porozmawiamy o wspólnym projekcie, partnerstwie, sponsoringu lub mentoringu.</p>
     <div class="links">
       <a class="btn" href="mailto:kontakt@bialobrzeski.eu?subject=Wsp%C3%B3%C5%82praca%20z%20Fundacj%C4%85">Napisz do nas</a>
-      <a class="btn" id="statut" href="#">Statut fundacji (PDF)</a>
     </div>
   </div>
 </section>
@@ -213,6 +212,7 @@ footer{background:var(--rock-deep);padding:56px var(--pad);display:flex;flex-wra
   <div>Fundacja BiałobrzeskiHUB<br>ul. Krucza 13, 55-040 Solna</div>
   <div>NIP 8961541362<br>KRS 0000541248<br>REGON 360698964</div>
   <div><a href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a><br>© 2026 Fundacja BiałobrzeskiHUB</div>
+  <div><a id="statut" href="#">Statut fundacji (PDF)</a></div>
 </footer>
 
 <script>
@@ -283,7 +283,7 @@ main::-webkit-scrollbar{display:none}
 .panel .who li{padding:20px 24px}
 .panel .who svg{width:40px;height:40px;margin-bottom:12px}
 .panel .who-head{margin-bottom:20px}
-.panel .people img{aspect-ratio:1;max-height:34vh}
+.panel .people img{width:auto;max-width:100%;height:clamp(260px,38vh,400px)}
 .panel footer{background:none;padding:40px 0 0;margin-top:40px;border-top:1px solid var(--ridge)}
 .range{display:none}
 #ridge{flex:none;position:relative;height:96px;margin:0 var(--pad) 8px}
