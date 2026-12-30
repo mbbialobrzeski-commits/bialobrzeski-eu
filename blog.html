@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Fundacja BiałobrzeskiHUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Playfair+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<div class="wrap">
+  <header><a href="./"><img src="logo-niebieski.png" alt="BiałobrzeskiHUB"></a><a class="back" href="./">Strona główna</a></header>
+  <h1 style="font-size:clamp(38px,8vw,92px)">Sport i<br>przedsiębiorczość</h1>
+  <div class="dash"></div>
+  <p class="lead serif">Co nowego i innego w sporcie, na czym można budować biznes i komu to służy: klubom, wsi i lokalnym społecznościom. Polska, Europa i region CEE.</p>
+  <div class="cats" aria-label="Działy">
+    <button type="button" aria-pressed="true">Wszystkie</button>
+    <button type="button" aria-pressed="false">Sport</button>
+    <button type="button" aria-pressed="false">Przedsiębiorczość</button>
+  </div>
+  <a class="post" href="wpis-kuchnia.html" data-cats="Przedsiębiorczość">
+    <div class="meta"><b>Przedsiębiorczość · Żywienie</b>30 grudnia 2026</div>
+    <div><h2>Kuchnia w sporcie: gdzie jest biznes</h2><p>Catering dla drużyn i kibiców. Przykład z Wrocławia i pięć pomysłów na zarobek.</p><span class="more">Czytaj</span></div>
+  </a>
+  <a class="post" href="wpis-ligi.html" data-cats="Przedsiębiorczość">
+    <div class="meta"><b>Przedsiębiorczość · Ligi</b>30 grudnia 2026</div>
+    <div><h2>Jak nasze ligi stały się biznesem</h2><p>Ekstraklasa: z poniżej 500 mln zł dekadę temu do 1 587 mln zł. Do tego rekordy piłki ręcznej kobiet.</p><span class="more">Czytaj</span></div>
+  </a>
+  <a class="post" href="wpis-kluby.html" data-cats="Sport">
+    <div class="meta"><b>Sport · Kluby i organizacje</b>30 grudnia 2026</div>
+    <div><h2>Dobre zmiany w klubach i organizacjach</h2><p>Ślęza, Zagłębie Lubin, Piotrcovia i akademie: co działa.</p><span class="more">Czytaj</span></div>
+  </a>
+  <a class="post" href="wpis-biznes.html" data-cats="Przedsiębiorczość">
+    <div class="meta"><b>Przedsiębiorczość · Sponsoring</b>30 grudnia 2026</div>
+    <div><h2>Sponsoring sportu w Polsce po rekordowym roku</h2><p>Około 344 mln euro w 2025 roku. Gdzie jest miejsce dla mniejszych?</p><span class="more">Czytaj</span></div>
+  </a>
+  <a class="post" href="wpis-sportech.html" data-cats="Przedsiębiorczość">
+    <div class="meta"><b>Przedsiębiorczość · Sportech</b>30 grudnia 2026</div>
+    <div><h2>Sportano z kapitałem na technologię i Europę</h2><p>15 mln euro od EBOR na ekspansję, rozwiązania AI i automatyzację.</p><span class="more">Czytaj</span></div>
+  </a>
+  <a class="post" href="wpis-wydarzenia.html" data-cats="Sport">
+    <div class="meta"><b>Sport · Wydarzenia</b>30 grudnia 2026</div>
+    <div><h2>Finał Ligi Mistrzyń w Warszawie</h2><p>29 maja 2027 na PGE Narodowym. Jak mogą skorzystać kluby i gminy?</p><span class="more">Czytaj</span></div>
+  </a>
+  <a class="post" href="wpis-teamwear.html" data-cats="Sport">
+    <div class="meta"><b>Sport · Teamwear</b>30 grudnia 2026</div>
+    <div><h2>Jeden partner dla wszystkich kadr koszykówki</h2><p>adidas i PZKosz na lata 2026–2029. Lekcja dla klubów.</p><span class="more">Czytaj</span></div>
+  </a>
+  <a class="post" href="wpis-running.html" data-cats="Sport">
+    <div class="meta"><b>Sport · Running</b>30 grudnia 2026</div>
+    <div><h2>Running: co mówią wyniki ASICS</h2><p>Sprzedaż rośnie, ale w III kwartale wolniej. Co z tego wynika?</p><span class="more">Czytaj</span></div>
+  </a>
+  <a class="post" href="wpis-outdoor.html" data-cats="Sport">
+    <div class="meta"><b>Sport · Outdoor</b>30 grudnia 2026</div>
+    <div><h2>Outdoor: listopad znów na plusie</h2><p>Sklepy w Polsce odrobiły październikowy spadek. Pomogła zima.</p><span class="more">Czytaj</span></div>
+  </a>
+  <p class="empty">W tym dziale nie ma jeszcze wpisów.</p>
+  <footer>© 2026 Fundacja BiałobrzeskiHUB</footer>
+</div>
+<script>
+const buttons = document.querySelectorAll(".cats button"), posts = document.querySelectorAll(".post");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  let shown = 0;
+  posts.forEach(p => { const ok = b.textContent === "Wszystkie" || p.dataset.cats === b.textContent; p.style.display = ok ? "" : "none"; if (ok) shown++; });
+  document.querySelector(".empty").style.display = shown ? "none" : "block";
+});
+</script>
+</body>
+</html>

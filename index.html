@@ -3,349 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Przedsiębiorczość dla sportu, wsi i ludzi. Fundacja BiałobrzeskiHUB.">
 <title>Fundacja BiałobrzeskiHUB</title>
-<meta name="description" content="Łączymy ludzi, biznes i sport, by rozwijać potencjał lokalnych społeczności.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Playfair+Display:wght@400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Układ: szczyty = filary; linia grani służy jako nawigacja */
-:root{
-  color-scheme:dark;
-  --rock:#23262d; --rock-deep:#1b1e24; --ridge:#3b404b;
-  --snow:#eef0f2; --mist:#a7adb8; --dawn:#dca566;
-  --head:"Montserrat",system-ui,sans-serif; --body:"Source Sans 3",system-ui,sans-serif;
-  --pad:clamp(20px,6vw,96px);
-}
+:root{--bg:#14171a;--white:#fff;--dim:#8d9297;--faint:#5f656b;--line:#2b3035;--blue:#1f51ff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--rock);color:var(--snow);font:17px/1.65 var(--body);overflow-x:hidden}
-#topo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
-img{display:block;max-width:100%}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--dawn);outline-offset:4px}
-h1,h2,h3{font-family:var(--head);line-height:1.12;text-wrap:balance}
-h2{font-size:clamp(28px,4vw,46px);font-weight:700;margin-bottom:24px}
-h3{font-size:21px;font-weight:700;margin-bottom:10px}
-p{max-width:62ch}
-p+p{margin-top:14px}
-.muted{color:var(--mist)}
-
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px var(--pad)}
-.mark{font:500 14px var(--head);letter-spacing:.55em;text-transform:uppercase;text-decoration:none;margin:0 auto}
-.menu-btn{background:none;border:0;color:var(--snow);cursor:pointer;width:34px;height:28px;display:grid;align-content:center;gap:6px}
-.menu-btn i{display:block;height:2px;background:currentColor}
-.spacer{width:34px}
-#menu{position:fixed;inset:0;background:var(--rock-deep);z-index:20;display:none;flex-direction:column;justify-content:center;gap:18px;padding:var(--pad)}
-#menu.open{display:flex}
-#menu a{font:700 clamp(24px,5vw,40px) var(--head);text-decoration:none}
-#menu a:hover{color:var(--dawn)}
-#menu button{position:absolute;top:24px;right:var(--pad);background:none;border:0;color:var(--snow);font-size:34px;cursor:pointer}
-
-/* hero */
-.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:4vh var(--pad) 0;max-width:1320px;margin:0 auto}
-.frame{position:relative}
-.frame img{width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 34px 60px -20px #000a}
-.cloud{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#fffd,#fff6 55%,#fff0);filter:blur(6px);animation:drift 16s ease-in-out infinite alternate}
-.c1{width:52%;height:30%;left:-12%;top:-13%}
-.c2{width:38%;height:24%;left:18%;top:-16%;animation-delay:-6s}
-.c3{width:30%;height:18%;left:44%;top:-8%;opacity:.7;animation-delay:-11s}
-@keyframes drift{to{transform:translateX(7%)}}
-.copy{position:relative}
-.num{position:absolute;top:-82px;left:-18px;font:800 clamp(100px,12vw,170px)/1 var(--head);color:#ffffff12;z-index:-1}
-.copy h1{font-size:clamp(28px,3.4vw,44px);font-weight:700;margin-bottom:18px}
-.copy p{color:var(--mist)}
-.btn{display:inline-block;margin-top:26px;padding:12px 26px;background:var(--ridge);font:700 12px var(--head);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
-.btn:hover{background:var(--dawn);color:var(--rock-deep)}
-.range{position:relative;max-width:980px;margin:24px auto 0;padding:0 var(--pad)}
-.range svg{display:block;width:100%;height:150px;overflow:visible}
-.range polyline{fill:none;stroke:var(--mist);stroke-width:1.5;vector-effect:non-scaling-stroke}
-.peaks{position:absolute;inset:0 var(--pad)}
-.peak{position:absolute;transform:translate(-50%,-100%);background:none;border:0;color:var(--mist);cursor:pointer;font:700 13px var(--head);padding:6px 10px 10px;white-space:nowrap}
-.peak span{display:block;font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.peak[aria-selected="true"]{color:var(--snow)}
-.peak[aria-selected="true"] b{font-size:22px;color:var(--dawn)}
-
-section{padding:clamp(64px,9vw,128px) var(--pad);max-width:1320px;margin:0 auto}
-section+section{border-top:1px solid #ffffff14}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
-.since{font:800 clamp(80px,13vw,180px)/1 var(--head);color:transparent;-webkit-text-stroke:1.5px var(--mist)}
-
-.pillar{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);padding:44px 0;border-top:1px solid var(--ridge)}
-.pillar>b{font:800 44px/1 var(--head);color:var(--dawn)}
-ul{list-style:none}
-.list li{padding:10px 0;border-bottom:1px solid #ffffff14}
-
-.who-head{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:end;margin-bottom:40px}
-.who-head h2{margin:0}
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ridge);border:1px solid var(--ridge)}
-.who li{background:var(--rock);padding:clamp(24px,3vw,40px);transition:background .25s}
-.who li:hover{background:var(--rock-deep)}
-.who svg{width:56px;height:56px;margin-bottom:28px;fill:none;stroke:var(--dawn);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.who p{color:var(--mist)}
-@media (max-width:1000px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.who{grid-template-columns:minmax(0,1fr)}}
-
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),320px));gap:32px;margin-top:36px}
-.people img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;filter:grayscale(1);margin-bottom:14px}
-
-.links{display:flex;flex-wrap:wrap;gap:14px}
-footer{background:var(--rock-deep);padding:56px var(--pad);display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;color:var(--mist);font-size:15px}
-
-@media (max-width:860px){
-  .stage,.two{grid-template-columns:minmax(0,1fr)}
-  .stage{padding-top:5vh}
-  .copy{margin-top:40px}
-  .pillar{grid-template-columns:minmax(0,1fr)}
-  .mark{letter-spacing:.25em;font-size:12px}
-  .peak span{display:none}
+body{background:var(--bg);color:var(--white);font:15px/1.75 Inter,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1000px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;line-height:.92}
+.serif{font-family:"Playfair Display",Georgia,serif}
+.split{display:grid;grid-template-columns:2fr 3.6fr;gap:0}
+.side{position:relative}
+.logo{display:block;width:180px;max-width:80%;height:auto}
+.side{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding-right:56px}
+.menu{display:flex;flex-direction:column;width:100%;max-width:220px;margin-top:64px;border-bottom:1px solid var(--line)}
+.menu a{position:relative;border-top:1px solid var(--line);padding:11px 0;color:var(--dim);text-decoration:none;font-size:11px;letter-spacing:.28em;text-transform:uppercase;transition:color .25s,padding-left .25s}
+.menu a::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--blue);transition:width .4s}
+.menu a:hover,.menu a:focus-visible{color:#fff;padding-left:8px}
+.menu a:hover::before{width:100%}
+.hero{padding-top:110px;padding-bottom:120px}
+h1{font-size:clamp(62px,10.6vw,140px)}
+h1 span{color:#666a6e}
+.dash{width:58px;height:3px;background:#fff;margin:52px 0}
+.intro{font-size:21px;line-height:1.75;max-width:640px;color:#e8e8e8}
+.label{display:flex;align-items:center;gap:18px;color:var(--faint);font-size:14px}
+.label::before{content:"";flex:1;height:1px;background:var(--line)}
+.values{margin-top:52px;border-bottom:1px solid var(--line)}
+.values article{position:relative;display:grid;grid-template-columns:2fr 3.6fr;border-top:1px solid var(--line);padding:38px 0 40px}
+.values article::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--blue);transition:width .5s}
+.values article:hover::before{width:100%}
+.vno{font-size:30px;line-height:1;color:#fff}
+.values article>div{max-width:540px}
+.values h3{font-size:34px;margin-bottom:12px}
+.values p,.text{color:var(--dim)}
+.chapter{display:grid;grid-template-columns:3.6fr 2fr;gap:80px;align-items:start;padding-top:150px}
+.chapter.flip{grid-template-columns:2fr 3.6fr}
+.chapter.flip .art{order:2}
+.chapter.flip .info{order:1}
+.art svg{width:100%;height:auto;display:block}
+.photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 100%;filter:grayscale(1) contrast(1.15);display:block}
+.no{font-size:14px}
+.num{font-family:"Sofia Sans Extra Condensed",sans-serif;font-weight:800;font-size:250px;line-height:.9;margin:6px 0 26px}
+.info h2{font-size:46px;margin-bottom:26px}
+.info .text{margin-bottom:14px}
+.list{list-style:none;margin-top:24px}
+.list li{border-top:1px solid var(--line);padding:14px 0;color:var(--dim)}
+.list b{display:block;color:#fff;font:800 23px/1.1 "Sofia Sans Extra Condensed",sans-serif;text-transform:uppercase}
+.block{padding-top:160px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:52px}
+.people img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;filter:grayscale(1) contrast(1.08);display:block;margin-bottom:18px}
+.people h3{font-size:34px}
+.people p{color:var(--dim)}
+.join{padding-top:170px;padding-bottom:120px}
+.join h2{font-size:clamp(56px,8vw,104px)}
+.join h2 span{color:#666a6e}
+.join a.mail{display:inline-block;color:#fff;font-size:20px;text-decoration:none;border-bottom:3px solid var(--blue);padding-bottom:6px;margin-top:44px}
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer a{color:#fff}
+.flogo{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.flogo img{filter:brightness(0) invert(1)}
+.flogo .fs{height:30px;width:auto}
+.flogo .fn{height:19px;width:auto}
+@media(max-width:820px){
+  .wrap{padding:0 24px}
+  .split{grid-template-columns:1fr}
+    .side{display:block;padding-right:0}
+  .menu{display:flex;flex-direction:row;flex-wrap:wrap;column-gap:22px;max-width:none;margin:0 0 40px;border:0}
+  .menu a{border:0;padding:6px 0;letter-spacing:.18em}
+  .menu a::before{display:none}
+  .values article{grid-template-columns:72px 1fr;padding:28px 0 30px}
+  .vno{font-size:22px}
+  .hero{padding-top:40px;padding-bottom:80px}
+  .logo{width:170px;margin-bottom:28px}
+  .intro{font-size:18px}
+  .dash{margin:34px 0}
+  .values{grid-template-columns:1fr;gap:40px}
+  .chapter,.chapter.flip{grid-template-columns:1fr;gap:36px;padding-top:90px}
+  .chapter.flip .art,.chapter .art{order:0}
+  .chapter .info{order:1}
+  .art svg{max-width:300px;margin:0 auto}
+  .num{font-size:160px}
+  .block{padding-top:100px}
+  .people{gap:16px}
+  .people h3{font-size:25px}
+  .join{padding-top:110px;padding-bottom:80px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cloud{animation:none}}
+/* niebieskie akcenty */
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.dash{background:var(--blue)}
+.label::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.info h2::after,.people h3::after{content:"";display:block;width:28px;height:2px;background:var(--blue);margin-top:10px;transition:width .35s}
+.info:hover h2::after,.people article:hover h3::after{width:72px}
+.list li{position:relative;transition:padding-left .3s}
+.list li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--blue);transition:width .45s}
+.list li:hover{padding-left:10px}
+.list li:hover::before{width:100%}
+footer a,a.mail{text-decoration:none;background:linear-gradient(var(--blue),var(--blue)) left bottom/0 2px no-repeat;transition:background-size .35s}
+footer a:hover{background-size:100% 2px}
+footer a.statut{display:inline-block;background:var(--blue);color:#fff;font-weight:500;padding:13px 24px;margin-bottom:16px;transition:background-color .25s,transform .25s}
+footer a.statut:hover{background:#3d6bff;transform:translateY(-2px)}
+.join a.mail{border-bottom:0;background-size:40px 3px}
+.join a.mail:hover{background-size:100% 3px}
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:flex-end}
+.dots a{display:flex;align-items:center;gap:10px;padding:8px 0;text-decoration:none;color:#fff;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.dots a span{opacity:0;transition:opacity .25s;background:var(--bg);padding:0 4px}
+.dots a::after{content:"";width:14px;height:2px;background:#666a6e;transition:width .3s,background .3s}
+.dots a:hover span,.dots a:focus-visible span{opacity:1}
+.dots a.on::after{width:30px;background:var(--blue)}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:1180px){.dots{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+/* ludzie i lewa kolumna */
+.people{max-width:720px;margin-left:auto;margin-right:auto;gap:48px;text-align:center}
+.people .role{color:#fff;font-size:13px;margin:4px 0 10px}
+.people h3::after{margin-left:auto;margin-right:auto}
+.people p.quote{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);color:#e8e8e8;font-size:17px;line-height:1.7}
+.aside{padding-right:56px}
+.path{position:relative;align-self:start;display:flex;flex-direction:column;gap:30px;margin-top:46px;font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+.path::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;border-left:1px dashed #ffffff55}
+.path>*{position:relative;padding-left:32px;color:var(--dim);text-decoration:none}
+.path>*::before{content:"";position:absolute;left:0;top:50%;width:11px;height:11px;margin-top:-6px;border-radius:50%;background:#fff}
+.path>:nth-child(2)::before{background:var(--bg);border:2px solid #fff}
+.path>:last-child::before{background:var(--blue)}
+.path a:hover{color:#fff}
+.mark{align-self:center}
+.mark img{display:block;width:150px;max-width:100%;height:auto}
+.block p>a{color:#fff;text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:4px}
+@media(max-width:820px){.aside{display:none}.people{gap:16px}.people p,.people p.quote{font-size:13px}}
 </style>
 </head>
 <body>
-<canvas id="topo" aria-hidden="true"></canvas>
-
-<header>
-  <span class="spacer"></span>
-  <a class="mark" href="#">BiałobrzeskiHUB</a>
-  <button class="menu-btn" aria-label="Otwórz menu" aria-controls="menu"><i></i><i></i></button>
-</header>
-<nav id="menu" aria-label="Menu główne">
-  <button aria-label="Zamknij menu">×</button>
-  <a href="#o-fundacji">O fundacji</a><a href="#filary">Trzy filary</a><a href="#biznes-sport">Biznes i sport</a><a href="#edukacja">Edukacja</a><a href="#dla-kogo">Dla kogo</a><a href="#zalozyciele">Zarząd</a><a href="#kontakt">Kontakt</a>
-</nav>
-
 <main>
-<div class="stage">
-  <div class="frame">
-    <img id="photo" src="sleza.webp" alt="Góra Ślęża o zachodzie słońca">
-    <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
+<div class="wrap split hero">
+  <div class="side">
+    <img class="logo" src="logo-niebieski.png" alt="BiałobrzeskiHUB">
+    <nav class="menu" aria-label="Spis treści">
+      <a href="#wartosci">Wartości</a>
+      <a href="#dzisiaj">Świat i biznes</a>
+      <a href="#fundacja">Co robimy</a>
+      <a href="#ludzie">Ludzie</a>
+      <a href="blog.html">Blog</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
   </div>
-  <div class="copy" aria-live="polite">
-    <div class="num" id="num" aria-hidden="true">01</div>
-    <h1 id="title"></h1>
-    <p id="text"></p>
-    <a class="btn" id="more" href="#filary">Czytaj więcej</a>
+  <div>
+    <h1>Wartości,<br><span>które</span><br>pracują</h1>
+    <div class="dash"></div>
+    <p class="intro serif">Przedsiębiorczość dla sportu, wsi i ludzi. Budujemy wartości i przekładamy je na przedsiębiorczość, która wzmacnia sport, obszary wiejskie i lokalne społeczności.</p>
   </div>
 </div>
-<div class="range">
-  <svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
-    <polyline points="20,140 180,70 300,110 500,45 650,95 820,65 980,140"/>
-  </svg>
-  <div class="peaks" role="tablist" aria-label="Trzy filary"></div>
+
+<div class="wrap">
+  <p class="label serif">Nasze wartości</p>
+  <div class="values" id="wartosci">
+    <article><span class="vno serif">no.01</span><div><h3>Rodzina</h3><p>Pierwsze miejsce, w którym uczymy się odpowiedzialności, współpracy i odwagi, żeby próbować.</p></div></article>
+    <article><span class="vno serif">no.02</span><div><h3>Polskie pochodzenie</h3><p>Język, zwyczaje i przywiązanie do miejsca dają oparcie, gdy świat szybko się zmienia.</p></div></article>
+    <article><span class="vno serif">no.03</span><div><h3>Przodkowie</h3><p>Ich praca i wytrwałość przygotowały grunt pod to, co robimy dziś. To także zobowiązanie.</p></div></article>
+    <article><span class="vno serif">no.04</span><div><h3>Pokolenia</h3><p>Budujemy dziś z myślą o tych, którzy przyjdą po nas. Nasze dzieci i kolejne pokolenia są powodem, dla którego chcemy tworzyć lepszą przyszłość, trwałe wartości i możliwości rozwoju.</p></div></article>
+  </div>
 </div>
 
-<section id="o-fundacji" class="two">
-  <div><div class="since">2015</div><p class="muted">Rok ustanowienia fundacji</p></div>
-  <div>
-    <h2>Łączymy ludzi, którzy chcą działać.</h2>
-    <p>Fundacja BiałobrzeskiHUB rozwija przedsiębiorczość, sport i obszary wiejskie. Spotykamy ze sobą firmy, kluby, rolników, szkoły i samorządy, żeby dobre pomysły miały z kim i gdzie ruszyć z miejsca.</p>
-    <p>Działamy dla dzieci, młodzieży i dorosłych, na wsi i w miastach.</p>
+<div class="wrap chapter" id="dzisiaj">
+  <div class="art">
+    <svg viewBox="0 0 400 520" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <path id="litera" transform="translate(-24 0)" fill="url(#g)" fill-rule="evenodd" d="M60 40H235C325 40 370 90 370 160C370 208 345 240 305 256C360 270 388 312 388 372C388 462 325 520 232 520H60ZM160 122V220H222C252 220 270 202 270 171C270 140 252 122 222 122ZM160 300V440H228C263 440 284 414 284 370C284 326 263 300 228 300Z"/>
+      <path stroke="#fff" stroke-dasharray="4 5" fill="none" d="M12 20H388"/>
+      <g fill="#fff"><circle cx="12" cy="20" r="6"/><circle cx="388" cy="20" r="6"/></g>
+      <circle id="srodek" cx="200" cy="20" r="9" fill="#14171a" stroke="#fff" stroke-width="2"/>
+    </svg>
   </div>
-</section>
-
-<section id="filary">
-  <h2>Trzy filary naszej pracy</h2>
-  <article class="pillar">
-    <b>01</b>
-    <div><h3>Przedsiębiorczość</h3><p class="muted">Pomagamy zamieniać pomysły w działanie: startupom, małym i średnim firmom oraz osobom, które dopiero zaczynają.</p></div>
-    <ul class="list"><li>Promowanie postaw przedsiębiorczych wśród młodzieży i dorosłych</li><li>Mentoring i doradztwo dla startupów oraz małych i średnich firm</li><li>Innowacje i nowe technologie w biznesie</li><li>Edukacja w zakresie zarządzania, finansów i marketingu</li><li>Współpraca biznesu, nauki, administracji publicznej i sportu</li><li>Odpowiedzialny i zrównoważony rozwój przedsiębiorstw</li></ul>
-  </article>
-  <article class="pillar">
-    <b>02</b>
-    <div><h3>Sport</h3><p class="muted">Sport uczy współpracy i konsekwencji. Chcemy, żeby był łatwiej dostępny, a talenty i lokalne kluby miały wsparcie.</p></div>
-    <ul class="list"><li>Promowanie sportu i aktywnego stylu życia</li><li>Organizacja i wspieranie wydarzeń sportowych</li><li>Współpraca z klubami i organizacjami sportowymi</li><li>Wspieranie młodych talentów i sportowców</li><li>Dostęp do infrastruktury i sprzętu sportowego</li><li>Przywództwo, współpraca i integracja przez sport</li></ul>
-  </article>
-  <article class="pillar">
-    <b>03</b>
-    <div><h3>Obszary wiejskie</h3><p class="muted">Wspieramy mieszkańców, przedsiębiorców i małe gospodarstwa w korzystaniu z nowych możliwości na wsi.</p></div>
-    <ul class="list"><li>Przedsiębiorczość na obszarach wiejskich</li><li>Rozwój małych i rodzinnych gospodarstw rolnych</li><li>Nowoczesne technologie i innowacje w rolnictwie</li><li>Edukacja w zarządzaniu gospodarstwem i marketingu produktów rolnych</li><li>Lokalne łańcuchy dostaw i partnerstwa gospodarcze</li><li>Inicjatywy sportowe i społeczne na wsi</li><li>Współpraca przedsiębiorców, rolników, samorządów i szkół</li></ul>
-  </article>
-</section>
-
-<section id="biznes-sport" class="two">
-  <div><h2>Biznes i sport po jednej stronie</h2><p class="muted">Firmy zyskują sensowny sposób na zaangażowanie, a kluby i zawodnicy przestrzeń do rozwoju.</p></div>
-  <ul class="list"><li>Partnerstwa firm z klubami sportowymi</li><li>Rozwój sponsoringu sportowego</li><li>Wydarzenia dla przedsiębiorców i sportowców</li><li>Społeczna odpowiedzialność biznesu przez sport</li></ul>
-</section>
-
-<section id="edukacja" class="two">
-  <div><h2>Wiedza z praktyki</h2><p class="muted">Łączymy doświadczenie przedsiębiorców, ekspertów i ludzi sportu.</p></div>
-  <ul class="list"><li>Mentoring dla początkujących przedsiębiorców</li><li>Zarządzanie, finanse i marketing</li><li>Przywództwo i praca zespołowa</li><li>Programy dla osób z potencjałem w biznesie i sporcie</li></ul>
-</section>
-
-<section id="dla-kogo">
-  <div class="who-head">
-    <h2>Dla kogo działamy</h2>
-    <p class="muted">Sześć środowisk, które łączymy we wspólnych projektach.</p>
+  <div class="info">
+    <p class="no serif">Rozdział</p>
+    <div class="num">1</div>
+    <h2>Świat i biznes<br>dzisiaj</h2>
+    <p class="text">Gospodarka, technologie i sposób pracy zmieniają się szybciej niż kiedykolwiek. Uczciwość, rzetelność i dotrzymane słowo nadal są w cenie.</p>
+    <p class="text">Dobry biznes buduje się na zaufaniu, a zaufanie na tym, kim się jest.</p>
   </div>
-  <ul class="who">
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a12 12 0 0 1 7 22v5H17v-5a12 12 0 0 1 7-22zM18 38h12M20 43h8M24 33V22l-5-5M24 22l5-5"/></svg><h3>Przedsiębiorcy i startupy</h3><p>Osoby rozwijające pomysły, firmy i innowacyjne rozwiązania.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11zM24 15l7 5-3 9h-8l-3-9zM24 15V9M31 20l7-3M28 29l5 7M20 29l-5 7M17 20l-7-3"/></svg><h3>Kluby i organizacje sportowe</h3><p>Podmioty budujące lokalny sport i angażujące społeczności.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="31" cy="9" r="4"/><path d="M15 20l8-5 7 3 3 8 8 2M27 18l-6 13 9 5-3 10M21 31l-5 7H6"/></svg><h3>Młodzież i młodzi sportowcy</h3><p>Osoby, które chcą rozwijać kompetencje, talenty i aktywność.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V12M24 12c-4-2-5-5 0-9 5 4 4 7 0 9M24 22c-8 1-11-3-11-8 7 0 11 3 11 8zM24 22c8 1 11-3 11-8-7 0-11 3-11 8zM24 33c-8 1-11-3-11-8 7 0 11 3 11 8zM24 33c8 1 11-3 11-8-7 0-11 3-11 8z"/></svg><h3>Rolnicy i lokalni przedsiębiorcy</h3><p>Osoby rozwijające gospodarkę i inicjatywy na wsi.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 17L24 6l19 11zM10 22v16M19 22v16M29 22v16M38 22v16M7 38h34M4 44h40"/></svg><h3>Samorządy i instytucje</h3><p>Partnerzy wspólnych projektów społecznych i gospodarczych.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M31 17l-5 9-9 5 5-9zM24 5v4M24 39v4M5 24h4M39 24h4"/></svg><h3>Eksperci i mentorzy</h3><p>Osoby gotowe dzielić się wiedzą i doświadczeniem.</p></li>
-  </ul>
-</section>
+</div>
 
-<section id="zalozyciele">
-  <h2>Kto stoi za fundacją</h2>
-  <p class="muted">Wierzymy, że przedsiębiorczość, sport i rozwój lokalny wzajemnie się wzmacniają.</p>
-  <div class="people">
-    <article><img data-src="marcin-bialobrzeski.jpg" alt="Marcin Białobrzeski"><h3>Marcin Białobrzeski</h3><p class="muted">Założyciel i prezes zarządu</p></article>
-    <article><img data-src="sylwia-ras.webp" alt="Sylwia Raś"><h3>Sylwia Raś</h3><p class="muted">Wiceprezes zarządu ds. operacyjnych</p></article>
+<div class="wrap chapter flip" id="fundacja">
+  <div class="art"><img class="photo" src="sleza.webp" alt="Góra Ślęża"></div>
+  <div class="info">
+    <p class="no serif">Rozdział</p>
+    <div class="num">2</div>
+    <h2>Co z tego<br>robimy</h2>
+    <p class="text">Przedsiębiorczość jest naszym narzędziem. Kierujemy ją w trzy obszary.</p>
+    <ul class="list">
+      <li><b>Sport</b>Kluby, młodzież i talenty. Sport uczy charakteru i łączy ludzi.</li>
+      <li><b>Obszary wiejskie</b>Przedsiębiorczość i aktywność poza dużymi miastami, tam, skąd wielu z nas pochodzi.</li>
+      <li><b>Społeczności</b>Ludzie, sąsiedzi i pokolenia, które razem budują coś trwałego.</li>
+    </ul>
   </div>
-</section>
+</div>
 
-<section id="kontakt">
-  <div>
-    <h2>Połączmy siły.</h2>
-    <p>Masz pomysł, doświadczenie albo zasoby? Napisz. Porozmawiamy o wspólnym projekcie, partnerstwie, sponsoringu lub mentoringu.</p>
-    <div class="links">
-      <a class="btn" href="mailto:kontakt@bialobrzeski.eu?subject=Wsp%C3%B3%C5%82praca%20z%20Fundacj%C4%85">Napisz do nas</a>
+<div class="wrap block">
+  <p class="label serif">Ludzie</p>
+  <div class="people" id="ludzie">
+      <article><img src="marcin-bialobrzeski.jpg" alt="Marcin Białobrzeski"><h3>Marcin Białobrzeski</h3><p class="role">Założyciel i prezes zarządu</p><p>Wyznacza kierunek fundacji i rozwija jej inicjatywy łączące przedsiębiorczość ze sportem i lokalnością.</p><p class="quote serif">„Wierzę, że to, co wynosimy z domu, można przełożyć na dobre przedsięwzięcia. Chcę, żeby dzięki fundacji sport i przedsiębiorczość dawały szansę także poza dużymi miastami.”</p></article>
+      <article><img src="sylwia-ras.webp" alt="Sylwia Raś"><h3>Sylwia Raś</h3><p class="role">Wiceprezes zarządu ds. operacyjnych</p><p>Odpowiada za codzienne działanie fundacji i za to, by pomysły zamieniały się w konkretne działania.</p><p class="quote serif">„Lubię, gdy dobry pomysł dostaje plan, termin i ludzi, którzy go dowiozą. W fundacji pilnuję, żeby za słowami szły działania.”</p></article>
+    </div>
+</div>
+
+<div class="wrap block">
+  <p class="label serif">Z bloga</p>
+  <div class="split">
+    <aside class="aside path" aria-label="Działy bloga">
+      <a href="blog.html">Sport</a>
+      <a href="blog.html">Przedsiębiorczość</a>
+      <span>Nowy wpis w poniedziałek</span>
+    </aside>
+    <div>
+      <h3 style="font-size:34px;margin:40px 0 12px">Kuchnia w sporcie: gdzie jest biznes</h3>
+      <p class="text">Sport i przedsiębiorczość: nowe pomysły, zmiany w ligach i dobre przykłady z naszego regionu.</p>
+      <p style="margin-top:22px"><a href="wpis-kuchnia.html" style="margin-right:28px">Czytaj wpis</a><a href="blog.html">Wszystkie wpisy</a></p>
     </div>
   </div>
-</section>
+</div>
+
+<div class="wrap split join" id="kontakt">
+  <div class="aside mark" aria-hidden="true"><img src="stopka-sygnet.png" alt=""></div>
+  <div>
+    <h2>Porozmawiajmy <span>o tym, co</span> zbudujemy</h2>
+    <a class="mail serif" href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a>
+  </div>
+</div>
 </main>
 
-<footer>
-  <div>Fundacja BiałobrzeskiHUB<br>ul. Krucza 13, 55-040 Solna</div>
+<footer><div class="wrap">
+  <div><div class="flogo" role="img" aria-label="Logo BiałobrzeskiHUB"><img class="fs" src="stopka-sygnet.png" alt=""><img class="fn" src="stopka-nazwa.png" alt=""></div>Fundacja BiałobrzeskiHUB<br>ul. Krucza 13, 55-040 Solna</div>
   <div>NIP 8961541362<br>KRS 0000541248<br>REGON 360698964</div>
-  <div><a href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a><br>© 2026 Fundacja BiałobrzeskiHUB</div>
-  <div><a id="statut" href="#">Statut fundacji (PDF)</a></div>
-</footer>
-
+  <div><a class="statut" href="statut.pdf">Statut fundacji (PDF)</a><br>© 2026 Fundacja BiałobrzeskiHUB</div>
+</div></footer>
+<nav class="dots" aria-label="Sekcje"></nav>
 <script>
-const BASE = "";
-const slides = [
-  {name:"Biznes", x:18, y:70, title:"Rozwijamy przedsiębiorczość", text:"Wspieramy startupy oraz małe i średnie firmy mentoringiem, doradztwem i edukacją."},
-  {name:"Sport", x:50, y:45, title:"Wspieramy sport", text:"Pomagamy rozwijać talenty, organizować wydarzenia i wzmacniać lokalne kluby."},
-  {name:"Wieś", x:82, y:65, title:"Wzmacniamy obszary wiejskie", text:"Łączymy wiedzę i przedsiębiorczość z potencjałem gospodarstw i lokalnych społeczności."}
-];
-const $ = s => document.querySelector(s);
-const tabs = $(".peaks");
-function show(i){
-  const s = slides[i], n = "0" + (i+1);
-  
-  $("#num").textContent = n; $("#title").textContent = s.title; $("#text").textContent = s.text;
-  [...tabs.children].forEach((b,j) => b.setAttribute("aria-selected", i===j));
-}
-slides.forEach((s,i) => {
-  const b = document.createElement("button");
-  b.className = "peak"; b.setAttribute("role","tab");
-  b.style.left = s.x + "%"; b.style.top = s.y + "px";
-  b.innerHTML = `<b>0${i+1}</b><span>${s.name}</span>`;
-  b.onclick = () => show(i);
-  tabs.append(b);
+document.documentElement.classList.add("js");
+const sections = [["Początek", ".hero"], ["Wartości", ".values"], ["Dzisiaj", ".chapter"], ["Fundacja", ".chapter.flip"], ["Ludzie", ".people"], ["Kontakt", ".join"]];
+const dots = document.querySelector(".dots");
+const marks = sections.map(([name, sel], i) => {
+  const el = document.querySelector(sel); el.id ||= "s" + i;
+  const a = document.createElement("a"); a.href = "#" + el.id; a.innerHTML = "<span>" + name + "</span>"; a.setAttribute("aria-label", name);
+  dots.append(a); return [el, a];
 });
-show(0);
-
-document.querySelectorAll("[data-src]").forEach(i => i.src = BASE + i.dataset.src);
-$("#statut").href = BASE + "statut.pdf";
-
-const menu = $("#menu");
-$(".menu-btn").onclick = () => { menu.classList.add("open"); menu.querySelector("button").focus(); };
-menu.onclick = e => { if (e.target.closest("a,button")) menu.classList.remove("open"); };
-addEventListener("keydown", e => { if (e.key === "Escape") menu.classList.remove("open"); });
-
-// Poziomice w tle
-function topo(){
-  const c = $("#topo"), w = c.width = innerWidth, h = c.height = innerHeight, g = c.getContext("2d");
-  const f = (x,y) => Math.sin(x*.0061+Math.sin(y*.0043)*2.2) + Math.cos(y*.0072+Math.sin(x*.0038)*2.6) + .6*Math.sin((x+y)*.0049);
-  const d = 12;
-  g.strokeStyle = "#5a606d"; g.lineWidth = 1; g.beginPath();
-  for (let lv=-2.4; lv<=2.4; lv+=.3)
-    for (let x=0; x<w; x+=d) for (let y=0; y<h; y+=d) {
-      const p=[[x,y],[x+d,y],[x+d,y+d],[x,y+d]], v=p.map(q=>f(...q)-lv), cut=[];
-      for (let k=0;k<4;k++){ const a=v[k], b=v[(k+1)%4];
-        if (a>0 !== b>0){ const t=a/(a-b), A=p[k], B=p[(k+1)%4]; cut.push([A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t]); } }
-      for (let k=0;k+1<cut.length;k+=2){ g.moveTo(...cut[k]); g.lineTo(...cut[k+1]); }
-    }
-  g.stroke();
-}
-topo(); addEventListener("resize", topo);
-</script>
-<style>
-/* Wersja pozioma: jeden ekran = jeden szczyt na grani */
-html,body{height:100%;overflow:hidden}
-body{display:flex;flex-direction:column}
-header{flex:none;padding-top:20px;padding-bottom:12px}
-main{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
-main::-webkit-scrollbar{display:none}
-.panel{flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;display:flex;padding:0 var(--pad)}
-.panel>*{margin:auto;width:100%;max-width:1200px}
-.panel section{padding:24px 0;border:0}
-.panel .stage{padding:40px 0 16px}
-.panel .pillar{border:0;padding:0;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr)}
-.panel h2{font-size:clamp(26px,3.4vw,42px)}
-.panel .list li{padding:6px 0}
-.panel .since{font-size:clamp(70px,11vw,160px)}
-.panel .who li{padding:20px 24px}
-.panel .who svg{width:40px;height:40px;margin-bottom:12px}
-.panel .who-head{margin-bottom:20px}
-.panel .people img{width:auto;max-width:100%;height:clamp(260px,38vh,400px)}
-.panel footer{background:none;padding:40px 0 0;margin-top:40px;border-top:1px solid var(--ridge)}
-.range{display:none}
-#ridge{flex:none;position:relative;height:96px;margin:0 var(--pad) 8px}
-#ridge svg{position:absolute;inset:0;width:100%;height:100%}
-#ridge polyline{fill:none;stroke:var(--mist);stroke-width:1.5;vector-effect:non-scaling-stroke}
-#ridge button{position:absolute;transform:translate(-50%,-100%);background:none;border:0;color:var(--mist);font:700 13px var(--head);cursor:pointer;padding:4px 8px 8px}
-#ridge button[aria-current="true"]{color:var(--dawn);font-size:21px}
-.arrow{position:fixed;top:50%;z-index:6;background:#3b404bcc;border:0;color:var(--snow);width:42px;height:42px;font-size:22px;cursor:pointer}
-.arrow:disabled{opacity:0;pointer-events:none}
-@media (max-width:860px){.panel .pillar{grid-template-columns:minmax(0,1fr)}.arrow{display:none}#ridge button{padding:4px;font-size:11px}.panel>*{margin:0 auto}}
-</style>
-<script>
-(() => {
-  const main = document.querySelector("main"), q = s => document.querySelector(s);
-  q("#title").textContent = "Łączymy potencjały. Tworzymy możliwości.";
-  q("#text").textContent = "Łączymy ludzi, biznes i sport, by rozwijać potencjał lokalnych społeczności.";
-  q("#num").textContent = "01";
-  q("#more").href = "#o-fundacji";
-  const pillars = [...document.querySelectorAll(".pillar")];
-  const wrap = (id, ...els) => { const p = document.createElement("div"), box = document.createElement("div"); p.className = "panel"; p.id = "p-" + id; box.append(...els); p.append(box); return p; };
-  const panels = [
-    wrap("start", q(".stage")),
-    wrap("o-fundacji", q("#o-fundacji")),
-    ...pillars.map((a, i) => wrap("filar" + (i+1), a)),
-    wrap("wspolpraca", q("#biznes-sport"), q("#edukacja")),
-    wrap("dla-kogo", q("#dla-kogo")),
-    wrap("zalozyciele", q("#zalozyciele")),
-    wrap("kontakt", q("#kontakt"), q("footer"))
-  ];
-  main.replaceChildren(...panels);
-
-  const ridge = document.createElement("nav"); ridge.id = "ridge"; ridge.setAttribute("aria-label", "Ekrany strony");
-  const n = panels.length, H = [70,52,62,40,56,34,58,46,66];
-  const pts = panels.map((_, i) => [(i + .5) / n * 1000, H[i]]);
-  const line = [[0,92], ...pts.flatMap((p, i) => i < n-1 ? [p, [(p[0] + pts[i+1][0]) / 2, 82]] : [p]), [1000,92]];
-  ridge.innerHTML = `<svg viewBox="0 0 1000 96" preserveAspectRatio="none" aria-hidden="true"><polyline points="${line.join(" ")}"/></svg>`;
-  let cur = 0;
-  const go = i => { const k = Math.max(0, Math.min(n-1, i)); main.scrollTo({left: k * main.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
-  const dots = pts.map(([x,y], i) => { const b = document.createElement("button"); b.textContent = String(i+1).padStart(2,"0"); b.style.left = x/10 + "%"; b.style.top = y + "px"; b.onclick = () => go(i); ridge.append(b); return b; });
-  document.body.append(ridge);
-
-  const arrow = (txt, label, side, step) => { const b = document.createElement("button"); b.className = "arrow"; b.textContent = txt; b.setAttribute("aria-label", label); b.style[side] = "12px"; b.onclick = () => go(cur + step); document.body.append(b); return b; };
-  const prev = arrow("‹", "Poprzedni ekran", "left", -1), next = arrow("›", "Następny ekran", "right", 1);
-  const mark = () => { cur = Math.round(main.scrollLeft / main.clientWidth); dots.forEach((d,i) => d.setAttribute("aria-current", i === cur)); prev.disabled = cur === 0; next.disabled = cur === n-1; };
-  main.addEventListener("scroll", mark, {passive:true}); mark();
-
-  // kółko myszy przesuwa w bok, o jeden ekran na gest
-  let lock = 0;
-  addEventListener("wheel", e => {
-    if (q("#menu.open") || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    const p = panels[cur], down = e.deltaY > 0;
-    if (down ? p.scrollTop + p.clientHeight < p.scrollHeight - 2 : p.scrollTop > 0) return;
-    e.preventDefault();
-    if (Date.now() < lock || Math.abs(e.deltaY) < 8) return;
-    lock = Date.now() + 700; go(cur + (down ? 1 : -1));
-  }, {passive:false});
-  addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "PageDown") go(cur+1); if (e.key === "ArrowLeft" || e.key === "PageUp") go(cur-1); });
-  addEventListener("resize", () => main.scrollTo({left: cur * main.clientWidth}));
-
-  const ids = {"#o-fundacji":1, "#filary":2, "#biznes-sport":5, "#edukacja":5, "#dla-kogo":6, "#zalozyciele":7, "#kontakt":8};
-  document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); go(ids[a.getAttribute("href")] || 0); });
-})();
+const spy = () => {
+  let cur = marks[0][1];
+  marks.forEach(([el, a]) => { if (el.getBoundingClientRect().top < innerHeight * .5) cur = a; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = marks.at(-1)[1];
+  marks.forEach(([, a]) => a.classList.toggle("on", a === cur));
+};
+addEventListener("scroll", spy, {passive: true}); addEventListener("resize", spy); spy();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll(".values article,.chapter .art,.chapter .info,.people article,.join h2").forEach(el => { el.classList.add("reveal"); io.observe(el); });
 </script>
 </body>
 </html>
