@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food in sport: where the business is | BiałobrzeskiHUB Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Playfair+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<div class="lang"><a href="wpis-kuchnia.html" lang="pl" hreflang="pl">PL</a><a href="wpis-kuchnia-en.html" lang="en" hreflang="en" aria-current="true">ENG</a></div>
+<a class="skip" href="#tresc">Skip to content</a>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="en.html" aria-label="BiałobrzeskiHUB, home"><img src="stopka-sygnet.png" alt=""><img class="nm" src="stopka-nazwa.png" alt=""></a>
+    <nav aria-label="Navigation"><a href="en.html">Home</a><a href="blog-en.html" aria-current="page">Blog</a><a href="en.html#kontakt">Contact</a></nav>
+    <span class="progress" id="progress"></span>
+  </div>
+</div>
+<main id="tresc">
+<article>
+  <header class="wrap head">
+    <h1>Food in sport: where the business is</h1>
+    <p class="meta"><b>Business · Nutrition</b>30 December 2026</p>
+    <div class="thread" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+  <div class="wrap body">
+    <a class="back" href="blog-en.html">All posts</a>
+    <div class="text"><p class="serif">You can see training from the stands, but not the kitchen. Yet that is where an increasingly interesting part of the sports market is taking shape.</p>
+<h2>An example from Wrocław</h2>
+<p>In November 2025, Look Fit, a Wrocław diet catering company operating since 2012, became a partner of the Ślęza Wrocław women's basketball team. The club also announced a discount for fans and players. It is a simple model: the company gains trust through the team, and the team gains a partner with a service people can actually use.</p>
+<h2>A bigger scale</h2>
+<p>In early 2025, Kuchnia Vikinga, a company from Białystok, became a sponsor of the Śląsk Wrocław football club, under a contract running to the end of the 2025/2026 season. The club also announced support for the women's team and local healthy-eating projects for children and young people.</p>
+<h2>How you can earn from it</h2>
+<ul>
+<li>meals for teams, camps and tournaments,</li>
+<li>nutrition workshops for academies, parents and schools,</li>
+<li>matchday food with a better, local offer,</li>
+<li>subscriptions for fans and amateur athletes, linked to a club,</li>
+<li>deliveries from local farms to training camps held outside the city.</li>
+</ul>
+<p>These are our ideas, not proven results. Before you start, work out the cost of one delivered meal and talk to a dietitian.</p>
+<div class="takeaway"><h2>What is in it for a club, a municipality and a business?</h2>
+<p>The club gets healthier athletes and a new source of partnership. The municipality can connect sport with local producers. The business gets a community that comes back every week.</p></div>
+<p class="sources">Sources (in Polish): <a href="https://koszykowka.slezawroclaw.pl/nowy-partner-klubu-look-fit-catering-dietetyczny-2/" rel="noopener">Ślęza Wrocław, 14 November 2025</a>, <a href="https://www.slaskwroclaw.pl/w/kuchnia-vikinga-nowym-sponsorem-%C5%9Al%C4%85ska-wroc%C5%82aw" rel="noopener">Śląsk Wrocław, 3 January 2025</a>. Ideas and opinions are ours.</p></div>
+  </div>
+</article>
+<nav class="wrap next" aria-label="More posts">
+  <h2>Read next</h2>
+    <a href="wpis-ligi-en.html"><h3>How our leagues became a business</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+    <a href="wpis-kluby-en.html"><h3>Good changes in clubs and organisations</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+</nav>
+</main>
+<footer><div class="wrap"><span>© 2026 BiałobrzeskiHUB Foundation</span><a href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a></div></footer>
+<script>
+const progress = document.getElementById("progress");
+const update = () => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")"; };
+addEventListener("scroll", update, {passive: true}); addEventListener("resize", update); update();
+const buttons = document.querySelectorAll(".cats button"), posts = document.querySelectorAll(".post");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  let shown = 0;
+  posts.forEach(p => { const ok = b.textContent === "All" || p.dataset.cats === b.textContent; p.style.display = ok ? "" : "none"; if (ok) shown++; });
+  document.querySelector(".empty").style.display = shown ? "none" : "block";
+  update();
+});
+</script>
+</body>
+</html>

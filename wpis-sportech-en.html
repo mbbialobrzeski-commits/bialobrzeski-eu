@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sportano secures capital for technology and Europe | BiałobrzeskiHUB Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Playfair+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<div class="lang"><a href="wpis-sportech.html" lang="pl" hreflang="pl">PL</a><a href="wpis-sportech-en.html" lang="en" hreflang="en" aria-current="true">ENG</a></div>
+<a class="skip" href="#tresc">Skip to content</a>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="en.html" aria-label="BiałobrzeskiHUB, home"><img src="stopka-sygnet.png" alt=""><img class="nm" src="stopka-nazwa.png" alt=""></a>
+    <nav aria-label="Navigation"><a href="en.html">Home</a><a href="blog-en.html" aria-current="page">Blog</a><a href="en.html#kontakt">Contact</a></nav>
+    <span class="progress" id="progress"></span>
+  </div>
+</div>
+<main id="tresc">
+<article>
+  <header class="wrap head">
+    <h1>Sportano secures capital for technology and Europe</h1>
+    <p class="meta"><b>Business · Sportstech</b>30 December 2026</p>
+    <div class="thread" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+  <div class="wrap body">
+    <a class="back" href="blog-en.html">All posts</a>
+    <div class="text"><p class="serif">In September, the European Bank for Reconstruction and Development (EBRD) invested EUR 15 million in Sportano, a Polish online sports retail platform.</p>
+<h2>What the money is for</h2>
+<ul>
+<li>further expansion in European markets,</li>
+<li>development of technology and digital solutions using artificial intelligence,</li>
+<li>logistics automation and larger inventories,</li>
+<li>own brands and exclusive products.</li>
+</ul>
+<p>The company says foreign markets already account for more than half of its sales and that it made a net profit in the first half of 2026. The EBRD is taking a minority stake.</p>
+<h2>How we read it</h2>
+<p>Technology in sport is not only sensors and match analysis. It is also how equipment reaches a runner or a club: demand forecasting, automated warehouses and better product matching.</p>
+<p>For Central and Eastern Europe this is a good sign. It shows that a company from Poland can raise capital to build European scale in sport. The question for 2027: will more sportstech companies follow?</p>
+<div class="takeaway"><h2>What is in it for a club, a municipality and a business?</h2>
+<p>Club: simple tools for sign-ups, fees and equipment orders save coaches' time. Municipality: data on how facilities are used helps plan investment. Business: the niche is often a service around the technology, not the technology itself.</p></div>
+<p class="sources">Source (in Polish): <a href="https://sportano.pl/blog/ebrd-inwestuje-15-mln-euro-w-sportano-wspierajac-dalszy-rozwoj-firmy-w-europie/" rel="noopener">Sportano announcement, 14 September 2026</a>. Sales and profit figures come from the company. Commentary is ours.</p></div>
+  </div>
+</article>
+<nav class="wrap next" aria-label="More posts">
+  <h2>Read next</h2>
+    <a href="wpis-wydarzenia-en.html"><h3>29 May 2027: the Women's Champions League final in Warsaw</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+    <a href="wpis-teamwear-en.html"><h3>One partner for all the national basketball teams</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+</nav>
+</main>
+<footer><div class="wrap"><span>© 2026 BiałobrzeskiHUB Foundation</span><a href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a></div></footer>
+<script>
+const progress = document.getElementById("progress");
+const update = () => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")"; };
+addEventListener("scroll", update, {passive: true}); addEventListener("resize", update); update();
+const buttons = document.querySelectorAll(".cats button"), posts = document.querySelectorAll(".post");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  let shown = 0;
+  posts.forEach(p => { const ok = b.textContent === "All" || p.dataset.cats === b.textContent; p.style.display = ok ? "" : "none"; if (ok) shown++; });
+  document.querySelector(".empty").style.display = shown ? "none" : "block";
+  update();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good changes in clubs and organisations | BiałobrzeskiHUB Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Playfair+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<div class="lang"><a href="wpis-kluby.html" lang="pl" hreflang="pl">PL</a><a href="wpis-kluby-en.html" lang="en" hreflang="en" aria-current="true">ENG</a></div>
+<a class="skip" href="#tresc">Skip to content</a>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="en.html" aria-label="BiałobrzeskiHUB, home"><img src="stopka-sygnet.png" alt=""><img class="nm" src="stopka-nazwa.png" alt=""></a>
+    <nav aria-label="Navigation"><a href="en.html">Home</a><a href="blog-en.html" aria-current="page">Blog</a><a href="en.html#kontakt">Contact</a></nav>
+    <span class="progress" id="progress"></span>
+  </div>
+</div>
+<main id="tresc">
+<article>
+  <header class="wrap head">
+    <h1>Good changes in clubs and organisations</h1>
+    <p class="meta"><b>Sport · Clubs and organisations</b>30 December 2026</p>
+    <div class="thread" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+  <div class="wrap body">
+    <a class="back" href="blog-en.html">All posts</a>
+    <div class="text"><p class="serif">It is easy to talk about sport through its problems. We prefer to show what works.</p>
+<h2>Ślęza Wrocław: many local partners</h2>
+<p>Ślęza's women's basketball team builds its support from companies and institutions around the club. In 2025 its partners included Koleje Dolnośląskie (the regional railway), the ibis Wrocław Centrum hotel and Look Fit, while the Wrocław company ART Building became title sponsor of the second team in the first league. This gives young players support of their own.</p>
+<h2>Piotrcovia: the fans are back</h2>
+<p>Average home attendance for the handball players from Piotrków Trybunalski rose by 85% in the 2025/2026 season, to 540. In the same season the team won the bronze medal.</p>
+<h2>Zagłębie Lubin: from Lower Silesia to the top</h2>
+<p>The Polish women's handball champions had the highest average in the league: 1,851 spectators, 15% more than a year earlier.</p>
+<h2>An organisation that invests in training</h2>
+<p>Ekstraklasa clubs spent PLN 142 million on academies in the 2025/2026 season, 45% more than a year earlier. Ekstraklasa SA, the league company, supported this with more than PLN 25 million.</p>
+<div class="takeaway"><h2>What is in it for a club, a municipality and a business?</h2>
+<p>The common lesson: many smaller partnerships, work with fans and investment in young people give a more stable base than waiting for one big sponsor. This is our assessment, not proof that each of these clubs has healthy finances.</p></div>
+<p class="sources">Sources (in Polish): <a href="https://koszykowka.slezawroclaw.pl/aktualnosci-biznes/" rel="noopener">Ślęza Wrocław, business news</a>, <a href="https://media.orlen-superliga.pl/superliga-kobiet/orlen-superliga-kobiet-ponownie-z-rekordem-frekwencji-blisko-110-tysiecy-kibicow-na-trybunach-w-sezonie-2025-2026/" rel="noopener">ORLEN Superliga Women</a>, <a href="https://ekstraklasa.org/aktualnosci/kluby-ekstraklasy-po-raz-pierwszy-przekroczyly-15-mld-zl-przychodow/" rel="noopener">Ekstraklasa, 22 September 2026</a>.</p></div>
+  </div>
+</article>
+<nav class="wrap next" aria-label="More posts">
+  <h2>Read next</h2>
+    <a href="wpis-biznes-en.html"><h3>Sports sponsorship in Poland after a record year</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+    <a href="wpis-sportech-en.html"><h3>Sportano secures capital for technology and Europe</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+</nav>
+</main>
+<footer><div class="wrap"><span>© 2026 BiałobrzeskiHUB Foundation</span><a href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a></div></footer>
+<script>
+const progress = document.getElementById("progress");
+const update = () => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")"; };
+addEventListener("scroll", update, {passive: true}); addEventListener("resize", update); update();
+const buttons = document.querySelectorAll(".cats button"), posts = document.querySelectorAll(".post");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  let shown = 0;
+  posts.forEach(p => { const ok = b.textContent === "All" || p.dataset.cats === b.textContent; p.style.display = ok ? "" : "none"; if (ok) shown++; });
+  document.querySelector(".empty").style.display = shown ? "none" : "block";
+  update();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running: what ASICS results tell us | BiałobrzeskiHUB Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Playfair+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<div class="lang"><a href="wpis-running.html" lang="pl" hreflang="pl">PL</a><a href="wpis-running-en.html" lang="en" hreflang="en" aria-current="true">ENG</a></div>
+<a class="skip" href="#tresc">Skip to content</a>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="en.html" aria-label="BiałobrzeskiHUB, home"><img src="stopka-sygnet.png" alt=""><img class="nm" src="stopka-nazwa.png" alt=""></a>
+    <nav aria-label="Navigation"><a href="en.html">Home</a><a href="blog-en.html" aria-current="page">Blog</a><a href="en.html#kontakt">Contact</a></nav>
+    <span class="progress" id="progress"></span>
+  </div>
+</div>
+<main id="tresc">
+<article>
+  <header class="wrap head">
+    <h1>Running: what ASICS results tell us</h1>
+    <p class="meta"><b>Sport · Running</b>30 December 2026</p>
+    <div class="thread" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+  <div class="wrap body">
+    <a class="back" href="blog-en.html">All posts</a>
+    <div class="text"><p class="serif">Running remains one of the key battlegrounds in the sports industry. The latest ASICS results show growth, but at a changing pace.</p>
+<h2>The numbers</h2>
+<ul>
+<li>In Q3 2026, ASICS revenue in EMEA (Europe, the Middle East and Africa) rose <strong>5.8%</strong> year on year.</li>
+<li>After nine months, sales were <strong>19.7%</strong> higher than a year earlier.</li>
+<li>Citing Circana data, the company says it leads in performance running shoes in five large countries: France, Germany, Italy, Spain and the United Kingdom (12 months to September 2026, value share, shoes above EUR 90).</li>
+</ul>
+<p>The revenue figures exclude the Onitsuka Tiger brand.</p>
+<h2>How we read it</h2>
+<p>The gap between 5.8% in the quarter and 19.7% over nine months suggests the earlier part of the year was clearly stronger. One quarter is not enough to call the end of the running boom. These are also one company's results, not the whole market.</p>
+<p>ASICS EMEA chief executive Carsten Unbehaun speaks of focusing on quality of sales, controlled distribution and work with partners. For shops and distributors this is an important signal: with slower growth, the range and service for the runner count, not just having a fashionable brand on the shelf.</p>
+<h2>What to watch in 2027</h2>
+<ul>
+<li>Whether the pace of growth in running holds for other brands.</li>
+<li>How the trail segment develops, where running meets outdoor.</li>
+<li>How race organisers and clubs use the interest in running.</li>
+</ul>
+<div class="takeaway"><h2>What is in it for a club, a municipality and a business?</h2>
+<p>Club: a running group is a simple way to attract new members, adults included. Municipality: marked routes and a local race bring visitors. Business: shoe fitting and advice win where price alone is not enough.</p></div>
+<p class="sources">Source: <a href="https://news-emea.asics.com/latest-news/asics-emea-reports-q3-revenue-growth-across-all-channels/s/e68fc353-472e-45f9-9ee3-d04fd842e0f7" rel="noopener">ASICS EMEA, Q3 2026 results (13 November 2026)</a>. Figures are reported by the company. Commentary is ours.</p></div>
+  </div>
+</article>
+<nav class="wrap next" aria-label="More posts">
+  <h2>Read next</h2>
+    <a href="wpis-outdoor-en.html"><h3>Outdoor: November back in growth</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+    <a href="wpis-kuchnia-en.html"><h3>Food in sport: where the business is</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+</nav>
+</main>
+<footer><div class="wrap"><span>© 2026 BiałobrzeskiHUB Foundation</span><a href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a></div></footer>
+<script>
+const progress = document.getElementById("progress");
+const update = () => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")"; };
+addEventListener("scroll", update, {passive: true}); addEventListener("resize", update); update();
+const buttons = document.querySelectorAll(".cats button"), posts = document.querySelectorAll(".post");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  let shown = 0;
+  posts.forEach(p => { const ok = b.textContent === "All" || p.dataset.cats === b.textContent; p.style.display = ok ? "" : "none"; if (ok) shown++; });
+  document.querySelector(".empty").style.display = shown ? "none" : "block";
+  update();
+});
+</script>
+</body>
+</html>

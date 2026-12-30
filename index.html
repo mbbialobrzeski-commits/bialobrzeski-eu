@@ -175,9 +175,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}
 }
 @media(max-width:560px){.people{grid-template-columns:minmax(0,1fr);gap:56px}.people p,.people p.quote{font-size:16px}.thread span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.dashline{clip-path:none!important}.two .scene img{transform:none}}
+.lang{position:fixed;top:20px;right:18px;z-index:30;display:flex;gap:2px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;background:#14171a;border-radius:4px}
+.lang a{display:block;padding:6px 6px;color:#9aa0a6;text-decoration:none;border-bottom:2px solid transparent}
+.lang a:hover,.lang a[aria-current]{color:#fff;border-color:#1f51ff}
+@media (min-width:761px) and (max-width:1480px){.bar .wrap{padding-right:112px}}
 </style>
 </head>
 <body>
+<div class="lang"><a href="./" lang="pl" hreflang="pl" aria-current="true">PL</a><a href="en.html" lang="en" hreflang="en">ENG</a></div>
 <a class="skip" href="#wartosci">Przejdź do treści</a>
 
 <div class="bar" id="bar">

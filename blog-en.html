@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | BiałobrzeskiHUB Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Playfair+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<div class="lang"><a href="blog.html" lang="pl" hreflang="pl">PL</a><a href="blog-en.html" lang="en" hreflang="en" aria-current="true">ENG</a></div>
+<a class="skip" href="#tresc">Skip to content</a>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="en.html" aria-label="BiałobrzeskiHUB, home"><img src="stopka-sygnet.png" alt=""><img class="nm" src="stopka-nazwa.png" alt=""></a>
+    <nav aria-label="Navigation"><a href="en.html">Home</a><a href="blog-en.html" aria-current="page">Blog</a><a href="en.html#kontakt">Contact</a></nav>
+    <span class="progress" id="progress"></span>
+  </div>
+</div>
+<main id="tresc">
+<div class="wrap intro">
+  <h1>Sport and<span>business</span></h1>
+  <p class="serif">What is new and different in sport, what a business can be built on and whom it serves: clubs, the countryside and local communities. Poland, Europe and the CEE region.</p>
+  <div class="thread" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="cats" aria-label="Sections">
+    <button type="button" aria-pressed="true">All</button>
+    <button type="button" aria-pressed="false">Sport</button>
+    <button type="button" aria-pressed="false">Business</button>
+  </div>
+</div>
+<div class="wrap list">
+  <a class="post" href="wpis-kuchnia-en.html" data-cats="Business"><div class="meta"><b>Business · Nutrition</b>30 December 2026</div><div><h2>Food in sport: where the business is</h2><p>Catering for teams and fans. An example from Wrocław and five ways to earn.</p></div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+  <a class="post" href="wpis-ligi-en.html" data-cats="Business"><div class="meta"><b>Business · Leagues</b>30 December 2026</div><div><h2>How our leagues became a business</h2><p>Ekstraklasa: from under PLN 500 million a decade ago to PLN 1,587 million, plus records in women's handball.</p></div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+  <a class="post" href="wpis-kluby-en.html" data-cats="Sport"><div class="meta"><b>Sport · Clubs and organisations</b>30 December 2026</div><div><h2>Good changes in clubs and organisations</h2><p>Ślęza, Zagłębie Lubin, Piotrcovia and academies: what works.</p></div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+  <a class="post" href="wpis-biznes-en.html" data-cats="Business"><div class="meta"><b>Business · Sponsorship</b>30 December 2026</div><div><h2>Sports sponsorship in Poland after a record year</h2><p>About EUR 344 million in 2025. Where is there room for the smaller players?</p></div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+  <a class="post" href="wpis-sportech-en.html" data-cats="Business"><div class="meta"><b>Business · Sportstech</b>30 December 2026</div><div><h2>Sportano secures capital for technology and Europe</h2><p>EUR 15 million from the EBRD for expansion, AI solutions and automation.</p></div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+  <a class="post" href="wpis-wydarzenia-en.html" data-cats="Sport"><div class="meta"><b>Sport · Events</b>30 December 2026</div><div><h2>29 May 2027: the Women's Champions League final in Warsaw</h2><p>29 May 2027 at PGE Narodowy. How can clubs and municipalities benefit?</p></div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+  <a class="post" href="wpis-teamwear-en.html" data-cats="Sport"><div class="meta"><b>Sport · Teamwear</b>30 December 2026</div><div><h2>One partner for all the national basketball teams</h2><p>adidas and the Polish Basketball Federation for 2026–2029. A lesson for clubs.</p></div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+  <a class="post" href="wpis-running-en.html" data-cats="Sport"><div class="meta"><b>Sport · Running</b>30 December 2026</div><div><h2>Running: what ASICS results tell us</h2><p>Sales are growing, but more slowly in the third quarter. What follows from that?</p></div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+  <a class="post" href="wpis-outdoor-en.html" data-cats="Sport"><div class="meta"><b>Sport · Outdoor</b>30 December 2026</div><div><h2>Outdoor: November back in growth</h2><p>Shops in Poland made up October's fall. Winter helped.</p></div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+  <p class="empty">No posts in this section yet.</p>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 BiałobrzeskiHUB Foundation</span><a href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a></div></footer>
+<script>
+const progress = document.getElementById("progress");
+const update = () => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")"; };
+addEventListener("scroll", update, {passive: true}); addEventListener("resize", update); update();
+const buttons = document.querySelectorAll(".cats button"), posts = document.querySelectorAll(".post");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  let shown = 0;
+  posts.forEach(p => { const ok = b.textContent === "All" || p.dataset.cats === b.textContent; p.style.display = ok ? "" : "none"; if (ok) shown++; });
+  document.querySelector(".empty").style.display = shown ? "none" : "block";
+  update();
+});
+</script>
+</body>
+</html>

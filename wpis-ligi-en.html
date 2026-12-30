@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How our leagues became a business | BiałobrzeskiHUB Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Playfair+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<div class="lang"><a href="wpis-ligi.html" lang="pl" hreflang="pl">PL</a><a href="wpis-ligi-en.html" lang="en" hreflang="en" aria-current="true">ENG</a></div>
+<a class="skip" href="#tresc">Skip to content</a>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="en.html" aria-label="BiałobrzeskiHUB, home"><img src="stopka-sygnet.png" alt=""><img class="nm" src="stopka-nazwa.png" alt=""></a>
+    <nav aria-label="Navigation"><a href="en.html">Home</a><a href="blog-en.html" aria-current="page">Blog</a><a href="en.html#kontakt">Contact</a></nav>
+    <span class="progress" id="progress"></span>
+  </div>
+</div>
+<main id="tresc">
+<article>
+  <header class="wrap head">
+    <h1>How our leagues became a business</h1>
+    <p class="meta"><b>Business · Leagues</b>30 December 2026</p>
+    <div class="thread" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+  <div class="wrap body">
+    <a class="back" href="blog-en.html">All posts</a>
+    <div class="text"><p class="serif">Ten years ago, the clubs of Ekstraklasa, Poland's top football league, had combined revenue below PLN 500 million. In the 2025/2026 season it was PLN 1,587 million.</p>
+<h2>Ekstraklasa in numbers (2025/2026 season)</h2>
+<ul>
+<li>revenue up by PLN 317 million, almost 25% in a year,</li>
+<li>PLN 530 million from commercial activity (+30%),</li>
+<li>PLN 478 million from media and marketing rights (+12%),</li>
+<li>PLN 278 million from matchdays (+30%),</li>
+<li>PLN 301 million from player sales (+37%),</li>
+<li>4.15 million fans at league matches, 13,577 per match on average.</li>
+</ul>
+<h2>Women's handball: smaller scale, same direction</h2>
+<p>Average attendance in the ORLEN Superliga Women grew from 732 in the 2023/2024 season to 753 and then 798 in 2025/2026. For the first time, more than 100,000 people watched league matches live.</p>
+<h2>What has changed</h2>
+<p>In our view, a league is no longer just a fixture list. It is a product: broadcasts, tickets, catering, sponsors and the development of players whose value grows. Records do not mean, however, that every club is financially healthy. Revenue is not profit, and a large share of it goes to the strongest.</p>
+<div class="takeaway"><h2>What is in it for a club, a municipality and a business?</h2>
+<p>A smaller club can adopt good practice on a small scale: know its fans, look after matchday and report back to sponsors. A municipality has a reason to treat a match as an event for residents. A business can see that sport is a market for services, not just a logo on a shirt.</p></div>
+<p class="sources">Sources (in Polish): <a href="https://ekstraklasa.org/aktualnosci/kluby-ekstraklasy-po-raz-pierwszy-przekroczyly-15-mld-zl-przychodow/" rel="noopener">Ekstraklasa and Grant Thornton report, 22 September 2026</a>, <a href="https://media.orlen-superliga.pl/superliga-kobiet/orlen-superliga-kobiet-ponownie-z-rekordem-frekwencji-blisko-110-tysiecy-kibicow-na-trybunach-w-sezonie-2025-2026/" rel="noopener">ORLEN Superliga Women</a>. Commentary is ours.</p></div>
+  </div>
+</article>
+<nav class="wrap next" aria-label="More posts">
+  <h2>Read next</h2>
+    <a href="wpis-kluby-en.html"><h3>Good changes in clubs and organisations</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+    <a href="wpis-biznes-en.html"><h3>Sports sponsorship in Poland after a record year</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+</nav>
+</main>
+<footer><div class="wrap"><span>© 2026 BiałobrzeskiHUB Foundation</span><a href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a></div></footer>
+<script>
+const progress = document.getElementById("progress");
+const update = () => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")"; };
+addEventListener("scroll", update, {passive: true}); addEventListener("resize", update); update();
+const buttons = document.querySelectorAll(".cats button"), posts = document.querySelectorAll(".post");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  let shown = 0;
+  posts.forEach(p => { const ok = b.textContent === "All" || p.dataset.cats === b.textContent; p.style.display = ok ? "" : "none"; if (ok) shown++; });
+  document.querySelector(".empty").style.display = shown ? "none" : "block";
+  update();
+});
+</script>
+</body>
+</html>

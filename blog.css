@@ -89,3 +89,8 @@ footer a{color:#fff;border-bottom:2px solid var(--blue)}
   .body .back{position:static}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.lang{position:fixed;top:20px;right:18px;z-index:30;display:flex;gap:2px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;background:#14171a;border-radius:4px}
+.lang a{display:block;padding:6px 6px;color:#9aa0a6;text-decoration:none;border-bottom:2px solid transparent}
+.lang a:hover,.lang a[aria-current]{color:#fff;border-color:#1f51ff}
+@media (min-width:761px) and (max-width:1480px){.bar .wrap{padding-right:112px}}

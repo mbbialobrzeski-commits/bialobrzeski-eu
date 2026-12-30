@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports sponsorship in Poland after a record year | BiałobrzeskiHUB Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Playfair+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<div class="lang"><a href="wpis-biznes.html" lang="pl" hreflang="pl">PL</a><a href="wpis-biznes-en.html" lang="en" hreflang="en" aria-current="true">ENG</a></div>
+<a class="skip" href="#tresc">Skip to content</a>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="en.html" aria-label="BiałobrzeskiHUB, home"><img src="stopka-sygnet.png" alt=""><img class="nm" src="stopka-nazwa.png" alt=""></a>
+    <nav aria-label="Navigation"><a href="en.html">Home</a><a href="blog-en.html" aria-current="page">Blog</a><a href="en.html#kontakt">Contact</a></nav>
+    <span class="progress" id="progress"></span>
+  </div>
+</div>
+<main id="tresc">
+<article>
+  <header class="wrap head">
+    <h1>Sports sponsorship in Poland after a record year</h1>
+    <p class="meta"><b>Business · Sponsorship</b>30 December 2026</p>
+    <div class="thread" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+  <div class="wrap body">
+    <a class="back" href="blog-en.html">All posts</a>
+    <div class="text"><p class="serif">The Polish sports sponsorship market reached about EUR 344 million in 2025, with further growth forecast for 2026.</p>
+<h2>Who attracts the money</h2>
+<ul>
+<li>Football accounts for more than 45% of the sports sponsorship rights market.</li>
+<li>Volleyball is second and basketball third, although its share has fallen.</li>
+<li>Partnerships with individual athletes, such as Robert Lewandowski or Iga Świątek, matter more and more.</li>
+</ul>
+<h2>How we read it</h2>
+<p>The focus on football is an opportunity for those looking elsewhere. Smaller disciplines, local clubs and young athletes are cheaper and often more authentic partners for regional companies.</p>
+<p>Maja Chwalińska's story shows this. She started Roland Garros 2026 without a major clothing sponsor, helped by the Polish drinks brand Oshee, and reached the final. Whoever backs an athlete early earns a credibility that cannot be bought later.</p>
+<div class="takeaway"><h2>What is in it for a club, a municipality and a business?</h2>
+<p>Club: instead of waiting for a big sponsor, prepare an offer for three local companies that says exactly what they get. Municipality: sport is an inexpensive way to promote a place. Business: partnering with a youth team builds trust with your neighbours.</p></div>
+<p class="sources">Source: <a href="https://tvpworld.com/93717305/poland-sports-sponsorship-2026-record-growth-and-the-chwalinska-effect" rel="noopener">TVP World, 9 June 2026</a>. Commentary is ours.</p></div>
+  </div>
+</article>
+<nav class="wrap next" aria-label="More posts">
+  <h2>Read next</h2>
+    <a href="wpis-sportech-en.html"><h3>Sportano secures capital for technology and Europe</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+    <a href="wpis-wydarzenia-en.html"><h3>29 May 2027: the Women's Champions League final in Warsaw</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+</nav>
+</main>
+<footer><div class="wrap"><span>© 2026 BiałobrzeskiHUB Foundation</span><a href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a></div></footer>
+<script>
+const progress = document.getElementById("progress");
+const update = () => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")"; };
+addEventListener("scroll", update, {passive: true}); addEventListener("resize", update); update();
+const buttons = document.querySelectorAll(".cats button"), posts = document.querySelectorAll(".post");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  let shown = 0;
+  posts.forEach(p => { const ok = b.textContent === "All" || p.dataset.cats === b.textContent; p.style.display = ok ? "" : "none"; if (ok) shown++; });
+  document.querySelector(".empty").style.display = shown ? "none" : "block";
+  update();
+});
+</script>
+</body>
+</html>
