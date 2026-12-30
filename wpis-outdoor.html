@@ -3,16 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Outdoor w Polsce: zima pomogła w listopadzie | Fundacja BiałobrzeskiHUB</title>
+<title>Outdoor: listopad znów na plusie | Fundacja BiałobrzeskiHUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Playfair+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="blog.css">
 </head>
 <body>
-<div class="wrap">
-  <header><a href="./"><img src="logo-niebieski.png" alt="BiałobrzeskiHUB"></a><a class="back" href="blog.html">Wszystkie wpisy</a></header>
-  <article class="text">
-    <p class="meta"><b>Outdoor</b>30 grudnia 2026</p>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="BiałobrzeskiHUB, strona główna"><img src="stopka-sygnet.png" alt=""><img class="nm" src="stopka-nazwa.png" alt=""></a>
+    <nav aria-label="Nawigacja"><a href="./">Strona główna</a><a href="blog.html" aria-current="page">Blog</a><a href="./#kontakt">Kontakt</a></nav>
+    <span class="progress" id="progress"></span>
+  </div>
+</div>
+<main id="tresc">
+<article>
+  <header class="wrap head">
     <h1>Outdoor: listopad znów na plusie</h1>
+    <p class="meta"><b>Outdoor</b>30 grudnia 2026</p>
+    <div class="thread" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+  <div class="wrap body">
+    <a class="back" href="blog.html">Wszystkie wpisy</a>
+    <div class="text">
+    
+    
     <p class="serif" style="font-size:21px">Po październikowym spadku sklepy outdoorowe w Polsce zanotowały w listopadzie wzrost sprzedaży o 7,68% rok do roku.</p>
     <h2>Ostatnie miesiące</h2>
     <ul>
@@ -24,11 +40,31 @@
     <h2>Jak to czytamy</h2>
     <p>Pogoda nadal jest jednym z najmocniejszych sprzedawców w tej branży. Sklep, który ma towar na półce w dniu pierwszego śniegu, wygrywa z tym, który dopiero czeka na dostawę.</p>
     <p>Dla dystrybutorów w regionie to argument za elastycznym zapasem i szybkim domawianiem, zamiast opierania całego sezonu na jednym zamówieniu.</p>
-    <h2>Co z tego ma klub, gmina i przedsiębiorca?</h2>
-    <p>Klub: zajęcia w terenie nie wymagają hali. Gmina: szlaki, ścieżki i wypożyczalnie dają pracę poza miastem. Przedsiębiorca: sezon zimowy i letni warto planować osobno, z zapasem na nagłą zmianę pogody.</p>
+    <div class="takeaway"><h2>Co z tego ma klub, gmina i przedsiębiorca?</h2>
+    <p>Klub: zajęcia w terenie nie wymagają hali. Gmina: szlaki, ścieżki i wypożyczalnie dają pracę poza miastem. Przedsiębiorca: sezon zimowy i letni warto planować osobno, z zapasem na nagłą zmianę pogody.</p></div>
     <p class="sources">Źródła: <a href="https://4outdoor.pl/2026/12/23/barometr-4outdoor-listopad-z-optymizmem/" rel="noopener">Barometr 4outdoor, listopad 2026</a>, <a href="https://4outdoor.pl/2026/10/28/barometr-4outdoor-wrzesien-z-powrotem-w-gore/" rel="noopener">wrzesień 2026</a>. Komentarz pochodzi od redakcji.</p>
-  </article>
-  <footer>© 2026 Fundacja BiałobrzeskiHUB</footer>
-</div>
+  </div>
+  </div>
+</article>
+<nav class="wrap next" aria-label="Kolejne wpisy">
+  <h2>Czytaj dalej</h2>
+    <a href="wpis-kuchnia.html"><h3>Kuchnia w sporcie: gdzie jest biznes</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+    <a href="wpis-ligi.html"><h3>Jak nasze ligi stały się biznesem</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+</nav>
+</main>
+<footer><div class="wrap"><span>© 2026 Fundacja BiałobrzeskiHUB</span><a href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a></div></footer>
+<script>
+const progress = document.getElementById("progress");
+const update = () => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")"; };
+addEventListener("scroll", update, {passive: true}); addEventListener("resize", update); update();
+const buttons = document.querySelectorAll(".cats button"), posts = document.querySelectorAll(".post");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  let shown = 0;
+  posts.forEach(p => { const ok = b.textContent === "Wszystkie" || p.dataset.cats === b.textContent; p.style.display = ok ? "" : "none"; if (ok) shown++; });
+  document.querySelector(".empty").style.display = shown ? "none" : "block";
+  update();
+});
+</script>
 </body>
 </html>

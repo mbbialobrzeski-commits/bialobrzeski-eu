@@ -3,16 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Finał Ligi Mistrzyń 2027 w Warszawie | Fundacja BiałobrzeskiHUB</title>
+<title>29 maja 2027: finał Ligi Mistrzyń w Warszawie | Fundacja BiałobrzeskiHUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Playfair+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="blog.css">
 </head>
 <body>
-<div class="wrap">
-  <header><a href="./"><img src="logo-niebieski.png" alt="BiałobrzeskiHUB"></a><a class="back" href="blog.html">Wszystkie wpisy</a></header>
-  <article class="text">
-    <p class="meta"><b>Wydarzenia</b>30 grudnia 2026</p>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="BiałobrzeskiHUB, strona główna"><img src="stopka-sygnet.png" alt=""><img class="nm" src="stopka-nazwa.png" alt=""></a>
+    <nav aria-label="Nawigacja"><a href="./">Strona główna</a><a href="blog.html" aria-current="page">Blog</a><a href="./#kontakt">Kontakt</a></nav>
+    <span class="progress" id="progress"></span>
+  </div>
+</div>
+<main id="tresc">
+<article>
+  <header class="wrap head">
     <h1>29 maja 2027: finał Ligi Mistrzyń w Warszawie</h1>
+    <p class="meta"><b>Wydarzenia</b>30 grudnia 2026</p>
+    <div class="thread" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+  <div class="wrap body">
+    <a class="back" href="blog.html">Wszystkie wpisy</a>
+    <div class="text">
+    
+    
     <p class="serif" style="font-size:21px">PGE Narodowy będzie gospodarzem finału Ligi Mistrzyń UEFA. To pierwszy finał kobiecych rozgrywek klubowych UEFA rozgrywany w Polsce.</p>
     <h2>Najważniejsze informacje</h2>
     <ul>
@@ -23,11 +39,31 @@
     <h2>Jak to czytamy</h2>
     <p>Taki wieczór to więcej niż mecz. Dla miasta to goście i promocja, dla marek okazja, by wejść w sport kobiet, a dla klubów i szkół najlepszy moment, żeby zaprosić dziewczynki na pierwszy trening.</p>
     <p>Warto zacząć przygotowania już teraz: turnieje towarzyszące, akcje w lokalnych klubach i partnerstwa najlepiej planować kilka miesięcy wcześniej.</p>
-    <h2>Co z tego ma klub, gmina i przedsiębiorca?</h2>
-    <p>Klub: zorganizuj w maju otwarty trening dla dziewcząt. Gmina: wspólny wyjazd lub strefa kibica łączy mieszkańców. Przedsiębiorca: gastronomia, noclegi i transport zyskują, gdy przygotują ofertę wcześniej.</p>
+    <div class="takeaway"><h2>Co z tego ma klub, gmina i przedsiębiorca?</h2>
+    <p>Klub: zorganizuj w maju otwarty trening dla dziewcząt. Gmina: wspólny wyjazd lub strefa kibica łączy mieszkańców. Przedsiębiorca: gastronomia, noclegi i transport zyskują, gdy przygotują ofertę wcześniej.</p></div>
     <p class="sources">Źródło: <a href="https://www.uefa.com/womenschampionsleague/news/02a6-20e1e4d6f37e-6ef742ba5fa3-1000--2027-women-s-champions-league-final-national-stadium-warsaw/" rel="noopener">UEFA.com, 16 grudnia 2026</a>. Komentarz pochodzi od redakcji.</p>
-  </article>
-  <footer>© 2026 Fundacja BiałobrzeskiHUB</footer>
-</div>
+  </div>
+  </div>
+</article>
+<nav class="wrap next" aria-label="Kolejne wpisy">
+  <h2>Czytaj dalej</h2>
+    <a href="wpis-teamwear.html"><h3>Jeden partner dla wszystkich kadr koszykówki</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+    <a href="wpis-running.html"><h3>Running: co mówią wyniki ASICS</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+</nav>
+</main>
+<footer><div class="wrap"><span>© 2026 Fundacja BiałobrzeskiHUB</span><a href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a></div></footer>
+<script>
+const progress = document.getElementById("progress");
+const update = () => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")"; };
+addEventListener("scroll", update, {passive: true}); addEventListener("resize", update); update();
+const buttons = document.querySelectorAll(".cats button"), posts = document.querySelectorAll(".post");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  let shown = 0;
+  posts.forEach(p => { const ok = b.textContent === "Wszystkie" || p.dataset.cats === b.textContent; p.style.display = ok ? "" : "none"; if (ok) shown++; });
+  document.querySelector(".empty").style.display = shown ? "none" : "block";
+  update();
+});
+</script>
 </body>
 </html>

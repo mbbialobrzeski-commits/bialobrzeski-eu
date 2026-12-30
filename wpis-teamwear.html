@@ -3,16 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teamwear: polska koszykówka w barwach adidas | Fundacja BiałobrzeskiHUB</title>
+<title>Jeden partner dla wszystkich kadr koszykówki | Fundacja BiałobrzeskiHUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Playfair+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="blog.css">
 </head>
 <body>
-<div class="wrap">
-  <header><a href="./"><img src="logo-niebieski.png" alt="BiałobrzeskiHUB"></a><a class="back" href="blog.html">Wszystkie wpisy</a></header>
-  <article class="text">
-    <p class="meta"><b>Teamwear</b>30 grudnia 2026</p>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="BiałobrzeskiHUB, strona główna"><img src="stopka-sygnet.png" alt=""><img class="nm" src="stopka-nazwa.png" alt=""></a>
+    <nav aria-label="Nawigacja"><a href="./">Strona główna</a><a href="blog.html" aria-current="page">Blog</a><a href="./#kontakt">Kontakt</a></nav>
+    <span class="progress" id="progress"></span>
+  </div>
+</div>
+<main id="tresc">
+<article>
+  <header class="wrap head">
     <h1>Jeden partner dla wszystkich kadr koszykówki</h1>
+    <p class="meta"><b>Teamwear</b>30 grudnia 2026</p>
+    <div class="thread" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+  <div class="wrap body">
+    <a class="back" href="blog.html">Wszystkie wpisy</a>
+    <div class="text">
+    
+    
     <p class="serif" style="font-size:21px">Od 2026 do 2029 roku adidas jest oficjalnym sponsorem technicznym reprezentacji Polski w koszykówce. Umowę ogłoszono w styczniu.</p>
     <h2>Zakres umowy</h2>
     <ul>
@@ -25,11 +41,31 @@
     <h2>Jak to czytamy</h2>
     <p>Dobra umowa teamwear to nie tylko koszulka pierwszej reprezentacji. Objęcie jednym projektem młodzieży i sportu na wózkach buduje spójność całej dyscypliny.</p>
     <p>Kluby mogą z tego wziąć prostą lekcję: przy wyborze dostawcy liczy się dostępność rozmiarów, powtarzalność kolekcji przez kilka sezonów i możliwość domówień, a nie tylko logo.</p>
-    <h2>Co z tego ma klub, gmina i przedsiębiorca?</h2>
-    <p>Klub: wspólne zamówienie na kilka sezonów ułatwia domówienia i obniża koszty. Gmina: jednolite stroje szkół i klubów budują tożsamość miejsca. Przedsiębiorca: lokalne nadruki i serwis to realna usługa.</p>
+    <div class="takeaway"><h2>Co z tego ma klub, gmina i przedsiębiorca?</h2>
+    <p>Klub: wspólne zamówienie na kilka sezonów ułatwia domówienia i obniża koszty. Gmina: jednolite stroje szkół i klubów budują tożsamość miejsca. Przedsiębiorca: lokalne nadruki i serwis to realna usługa.</p></div>
     <p class="sources">Źródło: <a href="https://pzkosz.pl/aktualnosci/n/69616/adidas-ubiera-polskiego-kosza-.html" rel="noopener">Polski Związek Koszykówki, 2 stycznia 2026</a>. Komentarz pochodzi od redakcji.</p>
-  </article>
-  <footer>© 2026 Fundacja BiałobrzeskiHUB</footer>
-</div>
+  </div>
+  </div>
+</article>
+<nav class="wrap next" aria-label="Kolejne wpisy">
+  <h2>Czytaj dalej</h2>
+    <a href="wpis-running.html"><h3>Running: co mówią wyniki ASICS</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+    <a href="wpis-outdoor.html"><h3>Outdoor: listopad znów na plusie</h3><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h28M25 11l11 11-11 11"/></svg></a>
+</nav>
+</main>
+<footer><div class="wrap"><span>© 2026 Fundacja BiałobrzeskiHUB</span><a href="mailto:kontakt@bialobrzeski.eu">kontakt@bialobrzeski.eu</a></div></footer>
+<script>
+const progress = document.getElementById("progress");
+const update = () => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")"; };
+addEventListener("scroll", update, {passive: true}); addEventListener("resize", update); update();
+const buttons = document.querySelectorAll(".cats button"), posts = document.querySelectorAll(".post");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  let shown = 0;
+  posts.forEach(p => { const ok = b.textContent === "Wszystkie" || p.dataset.cats === b.textContent; p.style.display = ok ? "" : "none"; if (ok) shown++; });
+  document.querySelector(".empty").style.display = shown ? "none" : "block";
+  update();
+});
+</script>
 </body>
 </html>
